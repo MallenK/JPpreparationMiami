@@ -65,10 +65,10 @@ export function Contacto() {
             position: 'absolute',
             top: 0,
             left: 0,
-            width: '46%',
+            width: '100%',
             height: '100%',
             background: 'linear-gradient(155deg, var(--pink-1) 0%, var(--cyan-1) 48%, var(--cyan-3) 75%, var(--pink-3) 100%)',
-            clipPath: 'polygon(0 0, 100% 0, 78% 100%, 0 100%)',
+            /*clipPath: 'polygon(0 0, 100% 0, 78% 100%, 0 100%)',*/
             boxShadow: 'inset -60px 0 100px -40px rgba(0,0,0,0.45)',
           }}
         />
@@ -77,10 +77,10 @@ export function Contacto() {
             position: 'absolute',
             top: 0,
             left: 0,
-            width: '46%',
+            width: '100%',
             height: '100%',
             background: 'radial-gradient(circle at 90% 85%, rgba(255,255,255,0.22) 0%, transparent 42%)',
-            clipPath: 'polygon(0 0, 100% 0, 78% 100%, 0 100%)',
+            /*clipPath: 'polygon(0 0, 100% 0, 78% 100%, 0 100%)',*/
             mixBlendMode: 'overlay',
           }}
         />
@@ -89,10 +89,10 @@ export function Contacto() {
             position: 'absolute',
             top: 0,
             left: 0,
-            width: '46%',
+            width: '100%',
             height: '100%',
             background: 'linear-gradient(155deg, rgba(5,5,6,0.5) 0%, rgba(5,5,6,0.1) 35%, transparent 55%)',
-            clipPath: 'polygon(0 0, 100% 0, 78% 100%, 0 100%)',
+            /*clipPath: 'polygon(0 0, 100% 0, 78% 100%, 0 100%)',*/
           }}
         />
         <div className="jpm-section" style={{ position: 'relative', zIndex: 5, maxWidth: 1280, margin: '0 auto', padding: '0 3rem' }}>
