@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { Badge } from '../components/core/Badge';
 import { Button } from '../components/core/Button';
 import { GlassCard } from '../components/core/GlassCard';
+import { useLanguage } from '../i18n/LanguageContext';
+import { renderRich } from '../i18n/richText';
 import heroImg from '../assets/photography/training-06-hero.jpg';
 import g1Img from '../assets/photography/training-01.jpg';
 import g2Img from '../assets/photography/training-03.jpg';
@@ -14,9 +16,12 @@ import g6Img from '../assets/photography/training-08.jpg';
 // Home.tsx — JCR Elite Soccer Training Miami homepage.
 // Diagonal color-block sections, a marquee ticker, a numbered roadmap, and
 // a photo mosaic — deliberately departs from the JP Preparation BCN
-// template's dark-photo hero + glass-card formula.
+// template's dark-photo hero + glass-card formula. All copy is bilingual
+// via useLanguage()/i18n dictionaries.
 
 function Hero() {
+  const { dict } = useLanguage();
+  const t = dict.home.hero;
   return (
     <section
       style={{
@@ -71,9 +76,9 @@ function Hero() {
         <div>
           <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '2rem', flexWrap: 'wrap' }}>
             <Badge tone="pink" pulse>
-              Nuevo · Miami, FL
+              {t.badgeNew}
             </Badge>
-            <Badge tone="cyan">Fundado por Españoles</Badge>
+            <Badge tone="cyan">{t.badgeFounded}</Badge>
           </div>
           <h1
             style={{
@@ -92,15 +97,14 @@ function Hero() {
             <span style={{ display: 'block', color: 'var(--brand-primary)' }}>SOCCER</span>
           </h1>
           <p style={{ fontSize: 'var(--text-xl)', color: 'var(--text-secondary)', maxWidth: 480, lineHeight: 1.6, margin: '2rem 0 2.5rem', fontWeight: 500 }}>
-            Tecnificación de fútbol en Miami, con metodología española. Sesiones{' '}
-            <b style={{ color: '#fff' }}>individuales y grupales</b> para jugadores que quieren dar el salto.
+            {renderRich(t.description)}
           </p>
           <div style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap' }}>
             <Button as={Link} to="/contacto" variant="primary" icon={ArrowRight}>
-              Reservar sesión
+              {t.ctaPrimary}
             </Button>
             <Button as={Link} to="/programas" variant="outline">
-              Ver programas
+              {t.ctaSecondary}
             </Button>
           </div>
         </div>
@@ -131,10 +135,10 @@ function Hero() {
             }}
           >
             <div style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-3xl)', fontWeight: 700, color: 'var(--brand-primary)', lineHeight: 1 }}>
-              MIA
+              {t.cardTag}
             </div>
             <div style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: 'var(--tracking-widest)', color: 'var(--text-tertiary)', marginTop: '0.25rem' }}>
-              Nueva sede
+              {t.cardSub}
             </div>
           </div>
         </div>
@@ -144,7 +148,8 @@ function Hero() {
 }
 
 function Marquee() {
-  const words = ['TECNIFICACIÓN', 'INDIVIDUAL', 'GRUPAL', 'MIAMI', 'MÉTODO ESPAÑOL', 'ALTO RENDIMIENTO'];
+  const { dict } = useLanguage();
+  const words = dict.home.marquee;
   const line = words.concat(words);
   return (
     <div style={{ background: 'var(--brand-primary)', color: 'var(--black-1)', padding: '1rem 0', overflow: 'hidden', transform: 'rotate(-1deg)', margin: '-0.5rem 0' }}>
@@ -173,6 +178,8 @@ function Marquee() {
 }
 
 function Founders() {
+  const { dict } = useLanguage();
+  const t = dict.home.founders;
   return (
     <section className="jpm-section" style={{ padding: '8rem 3rem', background: 'var(--black-2)', position: 'relative' }}>
       <div
@@ -209,28 +216,17 @@ function Founders() {
               margin: '0 0 2rem',
             }}
           >
-            Un proyecto <span style={{ color: 'var(--brand-primary)', fontStyle: 'italic' }}>hecho por españoles</span>
+            {renderRich(t.title)}
           </h2>
-          <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-lg)', lineHeight: 1.7, marginBottom: '1.5rem' }}>
-            Somos un equipo de entrenadores españoles afincados en Miami. JCR Elite es un proyecto que acaba de empezar
-            — nuevo en esta ciudad — pero construido sobre años de experiencia real formando futbolistas en España.
-          </p>
-          <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-lg)', lineHeight: 1.7, marginBottom: '2.5rem' }}>
-            Nuestra metodología viene directamente de <b style={{ color: '#fff' }}>JP Preparation</b>, nuestra academia
-            hermana en Sant Vicenç dels Horts, Barcelona. Ahora traemos ese mismo estándar de trabajo individualizado
-            a Miami, empezando de cero pero sin improvisar.
-          </p>
+          <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-lg)', lineHeight: 1.7, marginBottom: '1.5rem' }}>{renderRich(t.p1)}</p>
+          <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-lg)', lineHeight: 1.7, marginBottom: '2.5rem' }}>{renderRich(t.p2)}</p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.5rem', borderTop: '1px solid var(--border-subtle)', paddingTop: '2rem' }}>
-            {[
-              ['Origen', 'Barcelona, España'],
-              ['Ciudad nueva', 'Miami, Florida'],
-              ['Metodología', 'JP Preparation'],
-            ].map(([label, val]) => (
-              <div key={label}>
+            {t.stats.map((s) => (
+              <div key={s.label}>
                 <div style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: 'var(--tracking-widest)', color: 'var(--text-disabled)', marginBottom: '0.4rem' }}>
-                  {label}
+                  {s.label}
                 </div>
-                <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, color: '#fff', fontSize: 'var(--text-lg)' }}>{val}</div>
+                <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, color: '#fff', fontSize: 'var(--text-lg)' }}>{s.value}</div>
               </div>
             ))}
           </div>
@@ -240,12 +236,39 @@ function Founders() {
   );
 }
 
+function Canteras() {
+  const { dict } = useLanguage();
+  return (
+    <section className="jpm-section" style={{ padding: '6rem 3rem', background: 'var(--black-1)', textAlign: 'center' }}>
+      <div style={{ maxWidth: 860, margin: '0 auto' }}>
+        <Badge tone="cyan">{dict.canteras.badge}</Badge>
+        <h2
+          style={{
+            fontFamily: 'var(--font-display)',
+            fontWeight: 800,
+            textTransform: 'uppercase',
+            color: '#fff',
+            fontSize: 'clamp(1.75rem, 4vw, var(--text-5xl))',
+            lineHeight: 1.08,
+            margin: '1.25rem 0 1.5rem',
+          }}
+        >
+          {renderRich(dict.canteras.title)}
+        </h2>
+        <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-lg)', lineHeight: 1.7 }}>{dict.canteras.body}</p>
+      </div>
+    </section>
+  );
+}
+
 function StatsBlock() {
-  const blocks = [
-    { value: 100, suffix: '%', label: 'Personalizado', bg: 'var(--brand-primary)', fg: '#fff' },
-    { value: 2, label: 'Modalidades: Individual y Grupal', bg: 'var(--black-1)', fg: '#fff', border: true },
-    { value: 4, label: 'Edad Mínima', bg: 'var(--brand-secondary)', fg: 'var(--black-1)' },
+  const { dict } = useLanguage();
+  const styles = [
+    { bg: 'var(--brand-primary)', fg: '#fff', border: false },
+    { bg: 'var(--black-1)', fg: '#fff', border: true },
+    { bg: 'var(--brand-secondary)', fg: 'var(--black-1)', border: false },
   ];
+  const blocks = dict.home.stats.map((s, i) => ({ ...s, ...styles[i] }));
   return (
     <div className="jpm-stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)' }}>
       {blocks.map((b, i) => (
@@ -274,34 +297,23 @@ function StatsBlock() {
 }
 
 function Services() {
-  const cols = [
-    {
-      num: '01',
-      tag: 'Individual',
-      title: 'One-to-One',
-      desc: 'Sesiones 100% personalizadas. Máxima atención, corrección técnica milimétrica y un plan a tu medida.',
-      bg: 'var(--pink-1)',
-    },
-    {
-      num: '02',
-      tag: 'Grupal',
-      title: 'Grupos Reducidos',
-      desc: 'Entrena junto a otros jugadores de tu nivel, con el mismo estándar de exigencia técnica.',
-      bg: 'var(--cyan-1)',
-    },
-  ];
+  const { dict } = useLanguage();
+  const t = dict.home.services;
+  const bgs = ['var(--pink-1)', 'var(--cyan-1)'];
   return (
     <section style={{ padding: '7rem 0', background: 'var(--black-1)' }}>
       <div className="jpm-section" style={{ maxWidth: 1280, margin: '0 auto', padding: '0 3rem', marginBottom: '3rem' }}>
-        <Badge tone="pink">Nuestros Servicios</Badge>
+        <Badge tone="pink">{t.badge}</Badge>
         <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, textTransform: 'uppercase', color: '#fff', fontSize: 'clamp(2rem, 5vw, var(--text-5xl))', margin: '1.25rem 0 0' }}>
-          Individual o Grupal
+          {t.title}
         </h2>
       </div>
       <div className="jpm-services-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
-        {cols.map((c) => (
-          <div key={c.num} className="jpm-services-split" style={{ background: c.bg, color: 'var(--black-1)', padding: '4rem 3.5rem', position: 'relative', minHeight: 320 }}>
-            <div style={{ fontFamily: 'var(--font-accent)', fontSize: 'var(--text-8xl)', position: 'absolute', top: '1rem', right: '2rem', opacity: 0.18 }}>{c.num}</div>
+        {t.cols.map((c, i) => (
+          <div key={c.title} className="jpm-services-split" style={{ background: bgs[i], color: 'var(--black-1)', padding: '4rem 3.5rem', position: 'relative', minHeight: 320 }}>
+            <div style={{ fontFamily: 'var(--font-accent)', fontSize: 'var(--text-8xl)', position: 'absolute', top: '1rem', right: '2rem', opacity: 0.18 }}>
+              {String(i + 1).padStart(2, '0')}
+            </div>
             <div style={{ fontSize: 'var(--text-xs)', textTransform: 'uppercase', letterSpacing: 'var(--tracking-widest)', fontWeight: 800, marginBottom: '1rem' }}>{c.tag}</div>
             <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-4xl)', textTransform: 'uppercase', margin: '0 0 1.25rem', fontWeight: 800 }}>{c.title}</h3>
             <p style={{ fontSize: 'var(--text-base)', lineHeight: 1.6, maxWidth: 420, marginBottom: '2rem', fontWeight: 500 }}>{c.desc}</p>
@@ -322,7 +334,7 @@ function Services() {
                 textDecoration: 'none',
               }}
             >
-              Ver detalles
+              {t.cta}
             </Link>
           </div>
         ))}
@@ -332,30 +344,25 @@ function Services() {
 }
 
 function Skills() {
-  const skills = [
-    { n: '01', icon: Target, title: 'Control y Pase', description: 'Dominio del balón en espacios reducidos y precisión en la distribución del juego.' },
-    { n: '02', icon: Trophy, title: 'Finalización', description: 'Técnicas avanzadas de golpeo y definición ante portería.' },
-    { n: '03', icon: Zap, title: 'Velocidad', description: 'Explosividad, cambios de ritmo y coordinación motriz específica.' },
-    { n: '04', icon: Brain, title: 'Toma de Decisiones', description: 'Lectura de juego e inteligencia táctica bajo presión.' },
-    { n: '05', icon: Move, title: 'Regate y 1vs1', description: 'Recursos técnicos para desequilibrar y superar rivales.' },
-    { n: '06', icon: ShieldCheck, title: 'Preparación Física', description: 'Acondicionamiento específico para prevenir lesiones.' },
-  ];
+  const { dict } = useLanguage();
+  const t = dict.home.skills;
+  const icons = [Target, Trophy, Zap, Brain, Move, ShieldCheck];
   return (
     <section className="jpm-section" style={{ padding: '7rem 3rem', background: 'var(--black-2)' }}>
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-          <Badge tone="cyan">Metodología</Badge>
+          <Badge tone="cyan">{t.badge}</Badge>
           <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, textTransform: 'uppercase', color: '#fff', fontSize: 'clamp(2rem, 5vw, var(--text-5xl))', margin: '1.25rem 0 0' }}>
-            Habilidades que <span style={{ color: 'var(--brand-primary)', fontStyle: 'italic' }}>Dominarás</span>
+            {renderRich(t.title)}
           </h2>
         </div>
         <div className="jpm-skills-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '2rem' }}>
-          {skills.map((s) => {
-            const Icon = s.icon;
+          {t.items.map((s, i) => {
+            const Icon = icons[i];
             return (
-              <GlassCard key={s.n} style={{ padding: '2rem', position: 'relative', overflow: 'hidden' }}>
+              <GlassCard key={s.title} style={{ padding: '2rem', position: 'relative', overflow: 'hidden' }}>
                 <div style={{ position: 'absolute', top: '-0.5rem', right: '0.5rem', fontFamily: 'var(--font-accent)', fontSize: 'var(--text-7xl)', color: 'var(--white-5)', lineHeight: 1 }}>
-                  {s.n}
+                  {String(i + 1).padStart(2, '0')}
                 </div>
                 <div
                   style={{
@@ -384,25 +391,21 @@ function Skills() {
 }
 
 function Roadmap() {
-  const steps = [
-    { step: '01', title: 'Evaluación', desc: 'Análisis técnico y físico inicial.' },
-    { step: '02', title: 'Fundamentos', desc: 'Base técnica y mecánica de movimiento.' },
-    { step: '03', title: 'Especialización', desc: 'Entrenamiento según tu posición.' },
-    { step: '04', title: 'Dominio', desc: 'Transferencia total al juego real.' },
-  ];
+  const { dict } = useLanguage();
+  const t = dict.home.roadmap;
   return (
     <section className="jpm-section" style={{ padding: '7rem 3rem', background: 'var(--black-1)' }}>
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-          <Badge tone="pink">Tu Evolución</Badge>
+          <Badge tone="pink">{t.badge}</Badge>
           <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, textTransform: 'uppercase', color: '#fff', fontSize: 'clamp(2rem, 5vw, var(--text-5xl))', margin: '1.25rem 0 0' }}>
-            Roadmap de Alto Rendimiento
+            {t.title}
           </h2>
         </div>
         <div className="jpm-roadmap-grid" style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '2rem' }}>
           <div className="jpm-roadmap-line" style={{ position: 'absolute', top: 28, left: 0, width: '100%', height: 1, background: 'var(--border-subtle)' }} />
-          {steps.map((s, i) => (
-            <div key={s.step} style={{ textAlign: 'center', position: 'relative' }}>
+          {t.steps.map((s, i) => (
+            <div key={s.title} style={{ textAlign: 'center', position: 'relative' }}>
               <div
                 style={{
                   width: 56,
@@ -419,7 +422,7 @@ function Roadmap() {
                   color: i % 2 ? 'var(--brand-secondary)' : 'var(--brand-primary)',
                 }}
               >
-                {s.step}
+                {String(i + 1).padStart(2, '0')}
               </div>
               <h4 style={{ color: '#fff', fontFamily: 'var(--font-display)', fontSize: 'var(--text-lg)', textTransform: 'uppercase', marginBottom: '0.5rem' }}>{s.title}</h4>
               <p style={{ color: 'var(--text-tertiary)', fontSize: 'var(--text-sm)' }}>{s.desc}</p>
@@ -432,17 +435,19 @@ function Roadmap() {
 }
 
 function Gallery() {
+  const { dict } = useLanguage();
+  const t = dict.home.gallery;
   const items = [g1Img, g2Img, g3Img, g4Img, g5Img, g6Img];
   return (
     <section className="jpm-section" style={{ padding: '7rem 3rem', background: 'var(--black-2)' }}>
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '2.5rem', flexWrap: 'wrap', gap: '1rem' }}>
           <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, textTransform: 'uppercase', color: '#fff', fontSize: 'clamp(1.75rem, 4vw, var(--text-4xl))', margin: 0 }}>
-            Vida en el campo
+            {t.title}
           </h2>
-          <span className="jpm-hide-mobile" style={{ color: 'var(--text-tertiary)', fontSize: 'var(--text-sm)' }}>
-            Fotos de referencia — se sustituirán por sesiones reales en Miami
-          </span>
+          <Link to="/galeria" className="jpm-hide-mobile" style={{ color: 'var(--brand-secondary)', fontSize: 'var(--text-sm)', fontWeight: 700, textDecoration: 'none' }}>
+            {t.cta} →
+          </Link>
         </div>
         <div className="jpm-gallery-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gridTemplateRows: 'repeat(2, 160px)', gap: '0.75rem' }}>
           {items.map((src, i) => (
@@ -465,12 +470,15 @@ function Gallery() {
             </div>
           ))}
         </div>
+        <p style={{ color: 'var(--text-tertiary)', fontSize: 'var(--text-sm)', marginTop: '1.5rem' }}>{t.note}</p>
       </div>
     </section>
   );
 }
 
 function CTA() {
+  const { dict } = useLanguage();
+  const t = dict.home.cta;
   return (
     <section
       className="jpm-section"
@@ -478,11 +486,9 @@ function CTA() {
     >
       <div style={{ position: 'relative', zIndex: 2 }}>
         <h2 style={{ fontFamily: 'var(--font-accent)', fontSize: 'clamp(2.75rem, 6vw, 5rem)', textTransform: 'uppercase', color: '#050506', marginBottom: '1.5rem', lineHeight: 0.95 }}>
-          ¿Listo para la élite?
+          {t.title}
         </h2>
-        <p style={{ color: 'rgba(5,5,6,0.75)', fontSize: 'var(--text-lg)', maxWidth: 560, margin: '0 auto 2.5rem', fontWeight: 600 }}>
-          Plazas limitadas para garantizar la máxima calidad en cada sesión — individual o grupal.
-        </p>
+        <p style={{ color: 'rgba(5,5,6,0.75)', fontSize: 'var(--text-lg)', maxWidth: 560, margin: '0 auto 2.5rem', fontWeight: 600 }}>{t.desc}</p>
         <div style={{ display: 'flex', gap: '1.25rem', justifyContent: 'center', flexWrap: 'wrap' }}>
           <Link
             to="/contacto"
@@ -501,7 +507,7 @@ function CTA() {
               textDecoration: 'none',
             }}
           >
-            Solicitar Prueba Gratuita
+            {t.button}
           </Link>
         </div>
       </div>
@@ -516,6 +522,7 @@ export function Home() {
       <Marquee />
       <StatsBlock />
       <Founders />
+      <Canteras />
       <Services />
       <Skills />
       <Roadmap />

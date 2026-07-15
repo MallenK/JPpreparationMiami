@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom';
 import type { NavLink } from './Header';
 import { IconChevronRight, IconInstagram, IconMusicNote, IconPhone, IconPin } from './icons';
+import { useLanguage } from '../../i18n/LanguageContext';
+
+const JP_PREPARATION_URL = 'https://jppreparation.com';
 
 interface FooterProps {
   logo: string;
@@ -52,6 +55,7 @@ export function Footer({
   instagram,
   mapsUrl,
 }: FooterProps) {
+  const { dict } = useLanguage();
   return (
     <footer style={{ background: 'var(--black-1)', borderTop: '1px solid var(--border-subtle)', padding: '5rem 2rem 2.5rem' }}>
       <div
@@ -72,7 +76,7 @@ export function Footer({
             </span>
           </div>
           <p style={{ color: 'var(--text-tertiary)', fontSize: 'var(--text-sm)', lineHeight: 1.6, marginBottom: '1.5rem' }}>
-            Academia de tecnificación y entrenamiento personalizado para futbolistas en Miami.
+            {dict.footer.description}
           </p>
           <div style={{ display: 'flex', gap: '0.75rem' }}>
             {instagram && (
@@ -87,7 +91,7 @@ export function Footer({
         </div>
 
         <div>
-          <h4 style={heading}>Explorar</h4>
+          <h4 style={heading}>{dict.footer.exploreHeading}</h4>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             {links.map((l) => (
               <Link key={l.path} to={l.path} style={listItem}>
@@ -99,7 +103,7 @@ export function Footer({
         </div>
 
         <div>
-          <h4 style={heading}>Contacto</h4>
+          <h4 style={heading}>{dict.footer.contactHeading}</h4>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
             <div style={{ ...listItem, alignItems: 'flex-start' }}>
               <IconPin size={16} color="var(--brand-primary)" />
@@ -115,9 +119,25 @@ export function Footer({
         </div>
 
         <div>
-          <h4 style={heading}>Ubicación</h4>
+          <h4 style={heading}>{dict.barcelona.heading}</h4>
+          <p style={{ color: 'var(--text-disabled)', fontSize: 'var(--text-sm)', lineHeight: 1.6, marginBottom: '1.5rem' }}>
+            {dict.barcelona.text}
+          </p>
+          <a
+            href={JP_PREPARATION_URL}
+            target="_blank"
+            rel="noreferrer"
+            style={{ ...listItem, color: 'var(--brand-secondary)', fontWeight: 'var(--weight-bold)' }}
+          >
+            <IconChevronRight size={14} />
+            {dict.barcelona.linkLabel}
+          </a>
+        </div>
+
+        <div>
+          <h4 style={heading}>{dict.footer.locationHeading}</h4>
           <p style={{ color: 'var(--text-disabled)', fontSize: 'var(--text-sm)', marginBottom: '1.5rem' }}>
-            Puedes encontrarnos en {address}.
+            {dict.footer.locationText.replace('{address}', address)}
           </p>
           {mapsUrl && (
             <a
@@ -133,7 +153,7 @@ export function Footer({
                 fontWeight: 'var(--weight-bold)',
               }}
             >
-              Ver en Google Maps
+              {dict.footer.mapsCta}
             </a>
           )}
         </div>
@@ -156,13 +176,13 @@ export function Footer({
           fontWeight: 'var(--weight-bold)',
         }}
       >
-        <p>© 2026 {brandName}. Todos los derechos reservados.</p>
+        <p>© 2026 {brandName}. {dict.footer.rights}</p>
         <div style={{ display: 'flex', gap: '2rem' }}>
           <a href="#" style={{ color: 'inherit', textDecoration: 'none' }}>
-            Aviso Legal
+            {dict.footer.legalNotice}
           </a>
           <a href="#" style={{ color: 'inherit', textDecoration: 'none' }}>
-            Privacidad
+            {dict.footer.privacy}
           </a>
         </div>
       </div>

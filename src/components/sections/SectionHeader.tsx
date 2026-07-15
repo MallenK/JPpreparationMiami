@@ -1,7 +1,8 @@
+import type { ReactNode } from 'react';
+
 interface SectionHeaderProps {
   subtitle: string;
-  /** Accepts inline HTML so a fragment can be wrapped for accent color. */
-  title: string;
+  title: ReactNode;
   centered?: boolean;
   accent?: 'pink' | 'cyan';
 }
@@ -38,8 +39,9 @@ export function SectionHeader({ subtitle, title, centered = false, accent = 'pin
           marginTop: '1.25rem',
           color: 'var(--text-primary)',
         }}
-        dangerouslySetInnerHTML={{ __html: title }}
-      />
+      >
+        {title}
+      </h2>
     </div>
   );
 }

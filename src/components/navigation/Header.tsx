@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Button } from '../core/Button';
 import { IconClose, IconMenu } from './icons';
+import { LanguageSwitcher } from './LanguageSwitcher';
 
 export interface NavLink {
   name: string;
@@ -116,6 +117,7 @@ export function Header({
               {l.name}
             </Link>
           ))}
+          <LanguageSwitcher />
           <Button as={Link} to={ctaHref} size="sm">
             {ctaLabel}
           </Button>
@@ -169,6 +171,9 @@ export function Header({
               {l.name}
             </Link>
           ))}
+          <div style={{ marginTop: '2rem' }}>
+            <LanguageSwitcher variant="large" />
+          </div>
         </div>
       )}
     </header>
