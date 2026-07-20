@@ -5,16 +5,30 @@ import { Badge } from '../components/core/Badge';
 import { Button } from '../components/core/Button';
 import { GlassCard } from '../components/core/GlassCard';
 import { Modal } from '../components/core/Modal';
+import { PersonPhotoSlider } from '../components/sections/PersonPhotoSlider';
 import { useLanguage } from '../i18n/LanguageContext';
 import { renderRich } from '../i18n/richText';
+import joelPhoto1 from '../assets/photography/training-06-hero.jpg';
+import joelPhoto2 from '../assets/photography/training-01.jpg';
 
-// Equipo.tsx — Team page. Names and roles (Joel Paredes, Rubén, Albert) were
-// supplied by the client; the detailed bios are placeholder/invented copy
-// pending real material — see PROJECT_CONTEXT.md §6. Each founder opens a
-// full-bio modal instead of only showing the summary card.
+// Equipo.tsx — Team page. Names and roles (Joel Paredes, Rubén Romera, Albert
+// Cazorla) were supplied by the client. Rubén and Albert's bios are the real
+// copy provided 2026-07-19; Joel's bio is still placeholder/invented pending
+// real material — see PROJECT_CONTEXT.md §6. Each founder's card opens a
+// full-bio modal that includes a small photo slider for that person.
+//
+// Rubén and Albert's real photos live in `public/team/` (ruben1-3.jpeg,
+// albert1-2.jpeg — uploaded by the client 2026-07-20). Joel has no real
+// photo yet, so his slider reuses two generic training stock photos as a
+// placeholder until the client provides real ones.
 
 const TONES: ('pink' | 'cyan')[] = ['pink', 'cyan', 'pink'];
 const INITIALS = ['JP', 'R', 'A'];
+const FOUNDER_PHOTOS: string[][] = [
+  [joelPhoto1, joelPhoto2],
+  [`${import.meta.env.BASE_URL}team/ruben1.jpeg`, `${import.meta.env.BASE_URL}team/ruben2.jpeg`, `${import.meta.env.BASE_URL}team/ruben3.jpeg`],
+  [`${import.meta.env.BASE_URL}team/albert1.jpeg`, `${import.meta.env.BASE_URL}team/albert2.jpeg`],
+];
 
 function FounderAvatar({ initials, tone, size = 88 }: { initials: string; tone: 'pink' | 'cyan'; size?: number }) {
   return (
@@ -124,8 +138,9 @@ export function Equipo() {
       <Modal open={openIndex !== null} onClose={() => setOpenIndex(null)} maxWidth={640}>
         {active && (
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', marginBottom: '2rem' }}>
-              <FounderAvatar initials={INITIALS[openIndex ?? 0]} tone={activeTone} size={64} />
+            <PersonPhotoSlider photos={FOUNDER_PHOTOS[openIndex ?? 0]} alt={active.name} tone={activeTone} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', marginBottom: '1.5rem' }}>
+              <FounderAvatar initials={INITIALS[openIndex ?? 0]} tone={activeTone} size={56} />
               <div>
                 <h3 style={{ color: '#fff', fontFamily: 'var(--font-display)', fontSize: 'var(--text-2xl)', textTransform: 'uppercase', margin: 0 }}>{active.name}</h3>
                 <p style={{ color: activeTone === 'cyan' ? 'var(--brand-secondary)' : 'var(--brand-primary)', fontSize: 'var(--text-sm)', fontWeight: 700, margin: '0.25rem 0 0' }}>{active.role}</p>

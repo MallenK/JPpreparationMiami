@@ -460,13 +460,7 @@ function Gallery() {
                 overflow: 'hidden',
               }}
             >
-              <img
-                src={src}
-                alt=""
-                style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(1)', transition: 'filter 0.5s' }}
-                onMouseEnter={(e) => (e.currentTarget.style.filter = 'grayscale(0)')}
-                onMouseLeave={(e) => (e.currentTarget.style.filter = 'grayscale(1)')}
-              />
+              <img src={src} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             </div>
           ))}
         </div>

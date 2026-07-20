@@ -1,9 +1,10 @@
 import { useLanguage } from '../../i18n/LanguageContext';
 import type { Lang } from '../../i18n/LanguageContext';
+import { FlagES, FlagUS } from './flags';
 
-const OPTIONS: { code: Lang; flag: string; label: string }[] = [
-  { code: 'es', flag: '🇪🇸', label: 'ES' },
-  { code: 'en', flag: '🇺🇸', label: 'EN' },
+const OPTIONS: { code: Lang; Flag: typeof FlagES; label: string }[] = [
+  { code: 'es', Flag: FlagES, label: 'ES' },
+  { code: 'en', Flag: FlagUS, label: 'EN' },
 ];
 
 interface LanguageSwitcherProps {
@@ -52,9 +53,7 @@ export function LanguageSwitcher({ variant = 'compact' }: LanguageSwitcherProps)
               transition: 'all var(--duration-fast) var(--ease-standard)',
             }}
           >
-            <span aria-hidden="true" style={{ fontSize: large ? '1.1rem' : '0.95rem', lineHeight: 1 }}>
-              {opt.flag}
-            </span>
+            <opt.Flag size={large ? 22 : 17} />
             {opt.label}
           </button>
         );

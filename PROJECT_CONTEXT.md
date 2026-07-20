@@ -10,10 +10,12 @@
   El repo/proyecto se llama `JPpreparationMiami` porque es la expansión a
   Miami de la academia **JP Preparation**, con sede en Sant Vicenç dels
   Horts, Barcelona (España). Sitio de la academia matriz: **jppreparation.com**.
-- **Fundadores / dueños de la academia (Miami):** Joel Paredes, Rubén y
-  Albert. Sus biografías detalladas aún no las ha facilitado el cliente —
-  se han redactado de forma provisional (inventada) para maquetar la
-  página de Equipo, marcadas para revisión antes de publicar.
+- **Fundadores / dueños de la academia (Miami):** Joel Paredes, Rubén
+  Romera y Albert Cazorla (Albert Miquel Cazorla Fernández, "Cazorla"/
+  "Cazo"). Las biografías reales de Rubén y Albert las facilitó el
+  cliente el 2026-07-19 y ya están en `src/i18n/es.ts` / `en.ts`. La
+  bio de Joel sigue siendo provisional (inventada), pendiente de que el
+  cliente la confirme.
 - **Metodología:** heredada directamente de JP Preparation Barcelona.
   Se debe comunicar que el cuerpo técnico ha trabajado en las **canteras
   de los mejores equipos** (mensaje añadido a petición del cliente; de
@@ -106,7 +108,13 @@ src/
 
 ## 6. Contenido inventado / pendiente de validar con el cliente
 
-- Biografías de Joel Paredes, Rubén y Albert (texto de relleno).
+- Biografía de Joel Paredes (texto de relleno; las de Rubén Romera y
+  Albert Cazorla ya son reales, facilitadas por el cliente 2026-07-19).
+- Fotos de Joel Paredes: aún no las tenemos, así que su slider dentro
+  del modal reutiliza dos fotos de stock de entrenamiento genéricas
+  (`training-06-hero.jpg`, `training-01.jpg`) como placeholder. Rubén y
+  Albert ya tienen fotos reales subidas por el cliente en
+  `public/team/` (`ruben1-3.jpeg`, `albert1-2.jpeg`), 2026-07-20.
 - Nombres de clubes cuyas canteras se citan (de momento mensaje genérico).
 - Datos concretos de torneos/stages (fechas, sedes, categorías, precios).
 - Imágenes de galería: se reutilizan las fotos de entrenamiento genéricas

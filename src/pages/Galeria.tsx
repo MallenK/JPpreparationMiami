@@ -58,13 +58,7 @@ export function Galeria() {
                   background: 'none',
                 }}
               >
-                <img
-                  src={src}
-                  alt=""
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: 'grayscale(1)', transition: 'filter 0.4s, transform 0.4s' }}
-                  onMouseEnter={(e) => (e.currentTarget.style.filter = 'grayscale(0)')}
-                  onMouseLeave={(e) => (e.currentTarget.style.filter = 'grayscale(1)')}
-                />
+                <img src={src} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
               </button>
             ))}
           </div>
