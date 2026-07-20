@@ -165,6 +165,34 @@ export const en: Dictionary = {
         ],
       },
     ],
+    collaboratorsHeading: {
+      title: 'Specialized <accent>team</accent>',
+      subtitle: 'Sports psychology and mental preparation — the invisible work behind technical performance.',
+      cardCta: 'View profile',
+    },
+    collaborators: [
+      {
+        name: 'Marina Rodríguez Acedo',
+        role: 'Sports Psychologist · Founder of Actitude Psicología',
+        shortDesc: 'Licensed health psychologist specialized in coaching and high performance, with over ten years of experience working with athletes.',
+        bio: [
+          "Marina Rodríguez Acedo is a Licensed Health Psychologist, specialized in coaching and high performance. She has more than ten years of experience supporting people and athletes in their psychological development, helping them strengthen their wellbeing, performance and personal growth.",
+          'She is the founder of Actitude Psicología, a psychology center in Barcelona created with the mission of helping people develop their full potential from a psychological standpoint and optimize their performance.',
+          'Within this project, she brings her extensive experience in sports and high-performance psychology, providing strategies and tools to build confidence, manage competitive pressure, improve focus, develop resilience and consolidate a high-performance mindset.',
+        ],
+      },
+      {
+        name: 'Jaume Escala Arnau',
+        role: 'Mental Coach · Sports Coach',
+        shortDesc: 'Former professional soccer player, holding a Master\'s in Sports Psychology and one in Sports Coaching.',
+        bio: [
+          'Jaume Escala Arnau, born in Gavà (Barcelona), is a former professional soccer player. He experienced soccer from the inside, with all its demands, its moments of glory and also its difficulties — an experience that taught him that technical talent alone is not enough.',
+          'That curiosity led him to train beyond the pitch: he completed a Master\'s in Sports Psychology and another in Sports Coaching, aiming to understand what makes a soccer player perform at their best when it really matters.',
+          "Today he combines both worlds — the technical-tactical knowledge gained as a player and the psychological tools of sports coaching — to support players in their all-round development: confidence, pressure management, motivation and decision-making under stress, the aspects that separate a competent player from a complete one.",
+          '"Mental preparation is part of every athlete\'s process."',
+        ],
+      },
+    ],
     join: {
       title: 'Want to join the team?',
       desc: "Get in touch if you're a certified coach in Miami and want to be part of the project.",

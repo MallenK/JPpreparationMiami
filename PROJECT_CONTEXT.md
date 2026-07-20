@@ -22,7 +22,20 @@
   momento en términos genéricos, sin nombrar clubes concretos, hasta que
   el cliente confirme qué clubes se pueden citar por nombre).
 - **Responsable de videoanálisis:** Marina (mencionada específicamente en
-  el pack Élite, que incluye videoanálisis durante 1 mes).
+  el pack Élite, que incluye videoanálisis durante 1 mes). Probablemente
+  es la misma **Marina Rodríguez Acedo** de la sección de Equipo
+  especializado (psicóloga del deporte) — el cliente solo dio el nombre
+  de pila en los Programas; falta confirmarlo explícitamente.
+- **Equipo especializado (colaboradores, no fundadores):** Marina
+  Rodríguez Acedo (Psicóloga del Deporte, fundadora de Actitude
+  Psicología, Barcelona) y Jaume Escala Arnau (ex-futbolista
+  profesional, Máster en Psicología del Deporte y Coaching Deportivo).
+  Bios reales facilitadas por el cliente el 2026-07-20/21, ya en
+  `src/i18n/es.ts` / `en.ts` (`equipo.collaborators`). Se muestran en
+  una sección aparte de `/equipo`, debajo de los 3 fundadores. Sin
+  fotos todavía — su modal no muestra slider de imágenes hasta que se
+  suban (mismo mecanismo que Joel: array vacío en `COLLAB_PHOTOS` en
+  `Equipo.tsx`).
 - **Ubicación Miami:** aún sin instalación fija confirmada ("por
   confirmar" en Contacto/Footer).
 - **Instagram:** @jcrelite.miami (marcado como "próximamente" — perfil no

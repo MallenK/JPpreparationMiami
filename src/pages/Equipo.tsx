@@ -21,6 +21,12 @@ import joelPhoto2 from '../assets/photography/training-01.jpg';
 // albert1-2.jpeg — uploaded by the client 2026-07-20). Joel has no real
 // photo yet, so his slider reuses two generic training stock photos as a
 // placeholder until the client provides real ones.
+//
+// Below the 3 founders, a separate "specialized team" section holds
+// collaborators outside the founding trio — Marina Rodríguez Acedo (sports
+// psychology) and Jaume Escala Arnau (mental coaching), added 2026-07-21.
+// No photos supplied yet for either, so their modal just skips the photo
+// slider (PersonPhotoSlider renders nothing for an empty photos array).
 
 const TONES: ('pink' | 'cyan')[] = ['pink', 'cyan', 'pink'];
 const INITIALS = ['JP', 'R', 'A'];
@@ -29,6 +35,10 @@ const FOUNDER_PHOTOS: string[][] = [
   [`${import.meta.env.BASE_URL}team/ruben1.jpeg`, `${import.meta.env.BASE_URL}team/ruben2.jpeg`, `${import.meta.env.BASE_URL}team/ruben3.jpeg`],
   [`${import.meta.env.BASE_URL}team/albert1.jpeg`, `${import.meta.env.BASE_URL}team/albert2.jpeg`],
 ];
+
+const COLLAB_TONES: ('pink' | 'cyan')[] = ['cyan', 'pink'];
+const COLLAB_INITIALS = ['MR', 'JE'];
+const COLLAB_PHOTOS: string[][] = [[], []];
 
 function FounderAvatar({ initials, tone, size = 88 }: { initials: string; tone: 'pink' | 'cyan'; size?: number }) {
   return (
@@ -61,6 +71,10 @@ export function Equipo() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const active = openIndex !== null ? t.founders[openIndex] : null;
   const activeTone = openIndex !== null ? TONES[openIndex] : 'pink';
+
+  const [openCollab, setOpenCollab] = useState<number | null>(null);
+  const activeCollab = openCollab !== null ? t.collaborators[openCollab] : null;
+  const activeCollabTone = openCollab !== null ? COLLAB_TONES[openCollab] : 'cyan';
 
   return (
     <main>
@@ -125,7 +139,40 @@ export function Equipo() {
         </div>
       </section>
 
-      <section className="jpm-section" style={{ padding: '6rem 3rem', textAlign: 'center', background: 'var(--black-1)' }}>
+      <section className="jpm-section" style={{ padding: '6rem 3rem', background: 'var(--black-1)' }}>
+        <div style={{ maxWidth: 900, margin: '0 auto' }}>
+          <h2 style={{ textAlign: 'center', fontFamily: 'var(--font-display)', fontWeight: 800, textTransform: 'uppercase', color: '#fff', fontSize: 'clamp(1.75rem, 4vw, var(--text-4xl))', marginBottom: '0.75rem' }}>
+            {renderRich(t.collaboratorsHeading.title)}
+          </h2>
+          <p style={{ textAlign: 'center', color: 'var(--text-tertiary)', fontSize: 'var(--text-base)', maxWidth: 560, margin: '0 auto 3rem' }}>{t.collaboratorsHeading.subtitle}</p>
+          <div className="jpm-equipo-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1.5rem' }}>
+            {t.collaborators.map((c, i) => (
+              <GlassCard key={c.name} style={{ padding: '2.25rem', display: 'flex', flexDirection: 'column' }}>
+                <FounderAvatar initials={COLLAB_INITIALS[i]} tone={COLLAB_TONES[i]} />
+                <h3 style={{ color: '#fff', fontFamily: 'var(--font-display)', fontSize: 'var(--text-xl)', textTransform: 'uppercase', margin: '1.5rem 0 0.35rem' }}>{c.name}</h3>
+                <p
+                  style={{
+                    color: COLLAB_TONES[i] === 'cyan' ? 'var(--brand-secondary)' : 'var(--brand-primary)',
+                    fontSize: 'var(--text-xs)',
+                    textTransform: 'uppercase',
+                    letterSpacing: 'var(--tracking-wide)',
+                    fontWeight: 700,
+                    marginBottom: '1rem',
+                  }}
+                >
+                  {c.role}
+                </p>
+                <p style={{ color: 'var(--text-tertiary)', fontSize: 'var(--text-sm)', lineHeight: 1.6, marginBottom: '1.5rem', flexGrow: 1 }}>{c.shortDesc}</p>
+                <Button variant="outline" size="sm" onClick={() => setOpenCollab(i)}>
+                  {t.collaboratorsHeading.cardCta}
+                </Button>
+              </GlassCard>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="jpm-section" style={{ padding: '6rem 3rem', textAlign: 'center', background: 'var(--black-2)' }}>
         <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, textTransform: 'uppercase', color: '#fff', fontSize: 'clamp(1.75rem, 4vw, var(--text-4xl))', marginBottom: '1.5rem' }}>
           {t.join.title}
         </h2>
@@ -148,6 +195,28 @@ export function Equipo() {
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
               {active.bio.map((p, i) => (
+                <p key={i} style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-base)', lineHeight: 1.7, margin: 0, fontStyle: p.startsWith('"') ? 'italic' : 'normal' }}>
+                  {p}
+                </p>
+              ))}
+            </div>
+          </div>
+        )}
+      </Modal>
+
+      <Modal open={openCollab !== null} onClose={() => setOpenCollab(null)} maxWidth={640}>
+        {activeCollab && (
+          <div>
+            <PersonPhotoSlider photos={COLLAB_PHOTOS[openCollab ?? 0]} alt={activeCollab.name} tone={activeCollabTone} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', marginBottom: '1.5rem' }}>
+              <FounderAvatar initials={COLLAB_INITIALS[openCollab ?? 0]} tone={activeCollabTone} size={56} />
+              <div>
+                <h3 style={{ color: '#fff', fontFamily: 'var(--font-display)', fontSize: 'var(--text-2xl)', textTransform: 'uppercase', margin: 0 }}>{activeCollab.name}</h3>
+                <p style={{ color: activeCollabTone === 'cyan' ? 'var(--brand-secondary)' : 'var(--brand-primary)', fontSize: 'var(--text-sm)', fontWeight: 700, margin: '0.25rem 0 0' }}>{activeCollab.role}</p>
+              </div>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
+              {activeCollab.bio.map((p, i) => (
                 <p key={i} style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-base)', lineHeight: 1.7, margin: 0, fontStyle: p.startsWith('"') ? 'italic' : 'normal' }}>
                   {p}
                 </p>

@@ -163,6 +163,34 @@ export const es = {
         ],
       },
     ],
+    collaboratorsHeading: {
+      title: 'Equipo <accent>especializado</accent>',
+      subtitle: 'Psicología del deporte y preparación mental — el trabajo invisible que sostiene el rendimiento técnico.',
+      cardCta: 'Ver perfil',
+    },
+    collaborators: [
+      {
+        name: 'Marina Rodríguez Acedo',
+        role: 'Psicóloga del Deporte · Fundadora de Actitude Psicología',
+        shortDesc: 'Psicóloga General Sanitaria especializada en coaching y alto rendimiento, con más de diez años de experiencia con deportistas.',
+        bio: [
+          'Marina Rodríguez Acedo es Psicóloga General Sanitaria, especializada en coaching y alto rendimiento. Cuenta con más de diez años de experiencia acompañando a personas y deportistas en su desarrollo psicológico, ayudándoles a potenciar su bienestar, rendimiento y crecimiento personal.',
+          'Es fundadora de Actitude Psicología, un centro de psicología en Barcelona creado con la misión de ayudar a las personas a desarrollar todo su potencial desde el ámbito psicológico y optimizar su rendimiento.',
+          'Dentro de este proyecto aporta su amplia experiencia en psicología del deporte y alto rendimiento, con estrategias y herramientas para fortalecer la confianza, gestionar la presión competitiva, mejorar la concentración, desarrollar la resiliencia y consolidar una mentalidad de alto rendimiento.',
+        ],
+      },
+      {
+        name: 'Jaume Escala Arnau',
+        role: 'Preparador Mental · Coach Deportivo',
+        shortDesc: 'Ex-futbolista profesional, con Máster en Psicología del Deporte y en Coaching Deportivo.',
+        bio: [
+          'Jaume Escala Arnau, nacido en Gavà (Barcelona), es ex jugador de fútbol profesional. Vivió el fútbol desde dentro, con toda su exigencia, sus momentos de gloria y también sus dificultades — una experiencia que le enseñó que el talento técnico no basta por sí solo.',
+          'Esa inquietud le llevó a formarse más allá del terreno de juego: cursó un Máster en Psicología del Deporte y otro en Coaching Deportivo, con el objetivo de entender qué hace que un futbolista rinda al máximo cuando realmente importa.',
+          'Hoy combina ambos mundos — el conocimiento técnico-táctico adquirido como jugador y las herramientas psicológicas del coaching deportivo — para acompañar a jugadores y jugadoras en su desarrollo integral: la confianza, la gestión de la presión, la motivación y la toma de decisiones bajo estrés, los aspectos que marcan la diferencia entre un jugador competente y un jugador completo.',
+          '"La preparación mental forma parte del proceso del deportista."',
+        ],
+      },
+    ],
     join: {
       title: '¿Quieres unirte al equipo?',
       desc: 'Escríbenos si eres entrenador certificado en Miami y quieres formar parte del proyecto.',
